@@ -1,0 +1,41 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+demo_accounts.local.md
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Test, lint and coverage output
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.tox/
+.nox/
+test-results/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Runtime data, logs and packaged archives
+instance/
+exports/
+logs/
+*.log
+*.zip
+
+# Local editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

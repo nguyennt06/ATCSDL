@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Chào mừng bạn trở lại{% endblock %}
+{% block content %}
+<div class="auth-layout"><section class="auth-intro"><p class="eyebrow">KẾT NỐI TỪ NHỮNG ĐIỀU NHỎ</p><h1>Công việc tốt hơn.<br>Khi ta cùng nhau.</h1><p>Một tài khoản, một không gian chung<br>cho hành trình của bạn tại An Việt.</p><div class="auth-graphic" aria-hidden="true">a<span>v</span>.</div><p class="caption">AN VIỆT · PEOPLE & CULTURE</p></section>
+<section class="card auth-card"><span class="step-label">KHÔNG GIAN LÀM VIỆC</span><h2>Chào mừng bạn trở lại</h2><p class="muted">Đăng nhập bằng tên đăng nhập đã được cấp.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="username">Tên đăng nhập</label><input id="username" name="username" autocomplete="username" required maxlength="3000" placeholder="Nhập tên đăng nhập"><label for="password">Mật khẩu</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Nhập mật khẩu"><button class="button primary full" type="submit">Đăng nhập <span>→</span></button></form>
+<div class="form-note">Đăng nhập bằng tài khoản do bộ phận quản trị cấp.</div></section></div>
+{% endblock %}

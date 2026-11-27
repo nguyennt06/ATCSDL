@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Cổng nhân sự{% endblock %} · An Việt</title>
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a href="{{ url_for('landing') }}" class="brand"><span class="brand-icon">a.</span><span>an việt<small>PEOPLE & CULTURE</small></span></a>
+    <p class="nav-label">KHÔNG GIAN LÀM VIỆC</p>
+    <nav aria-label="Điều hướng chính">
+      <a class="{{ 'active' if request.endpoint in ['landing','dashboard'] }}" href="{{ url_for('dashboard') if g.employee else url_for('landing') }}"><span>◫</span> Tổng quan</a>
+      {% if g.employee and g.employee.status == 'active' %}
+      <a class="{{ 'active' if request.endpoint == 'directory' }}" href="{{ url_for('directory') }}"><span>◉</span> Danh bạ nhân viên</a>
+      <a class="{{ 'active' if request.endpoint == 'profile' }}" href="{{ url_for('profile') }}"><span>◇</span> Hồ sơ của tôi</a>
+      {% if g.employee.role == 'admin' %}<a class="{{ 'active' if request.endpoint == 'admin' }}" href="{{ url_for('admin') }}"><span>▦</span> Quản trị nhân sự</a>{% endif %}
+      {% endif %}
+    </nav>
+    <div class="sidebar-bottom"><div class="workspace-tag"><span class="status-dot"></span> Không gian nội bộ<small>Dữ liệu minh họa · An Việt</small></div>
+      {% if g.employee %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout" type="submit">Đăng xuất ↗</button></form>{% endif %}
+    </div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar"><span>An Việt <span class="crumb">/</span> Cổng nhân sự</span><div class="top-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Chuyển sang giao diện tối" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span class="theme-label">Giao diện tối</span></button><span class="status-pill">● Nội bộ</span>{% if g.employee %}<span class="avatar">{{ (g.employee.name or 'N')[0] }}</span><span>{{ g.employee.name or 'Nhân viên' }}</span>{% else %}<a href="{{ url_for('login') }}">Đăng nhập ↗</a>{% endif %}</div></header>
+    <main id="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div role="status" class="notice {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer>© 2026 An Việt <span>Con người là khởi đầu của mọi giá trị.</span></footer>
+  </div>
+</div>
+</body></html>

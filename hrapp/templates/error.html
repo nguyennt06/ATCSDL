@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<section class="card centered"><span class="error-code">{{ code }}</span><h1>{{ 'Quyền truy cập có giới hạn' if code == 403 else 'Chưa thể tiếp tục' }}</h1><p>{{ message }}</p><a class="button primary" href="{{ url_for('dashboard') if g.employee else url_for('landing') }}">Về trang tổng quan →</a><p class="caption">Mã yêu cầu: {{ g.request_id }}</p></section>{% endblock %}

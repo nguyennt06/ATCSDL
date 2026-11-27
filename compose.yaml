@@ -1,0 +1,48 @@
+name: atcsdl
+
+services:
+  db:
+    container_name: atcsdl
+    image: postgres:18-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: atcsdl
+      POSTGRES_USER: tuannguyen
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      # Exposed on the host for PyCharm / local psql. The web service uses the
+      # internal network (db:5432) instead.
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - atcsdl_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tuannguyen -d atcsdl"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  web:
+    container_name: atcsdl-web
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      POSTGRES_USER: tuannguyen
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      # Optional: pin role / test passwords so they survive container rebuilds.
+      SECRET_KEY: ${SECRET_KEY:-}
+      APP_LOGIN_PASSWORD: ${APP_LOGIN_PASSWORD:-}
+      APP_PROFILE_PASSWORD: ${APP_PROFILE_PASSWORD:-}
+      APP_REPORT_PASSWORD: ${APP_REPORT_PASSWORD:-}
+      TEST_PASSWORD: ${TEST_PASSWORD:-}
+    ports:
+      - "127.0.0.1:5000:5000"
+
+volumes:
+  atcsdl_data:

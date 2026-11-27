@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Quản trị nhân sự{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">QUẢN TRỊ NHÂN SỰ</p><h1>Chăm sóc đội ngũ.</h1><p>Khu vực dành riêng cho quản trị viên. Xuất báo cáo tổng hợp thông tin nhân sự theo phòng ban.</p></div>
+<section class="card form-card export-card"><div><span class="feature-icon">↗</span><h2>Xuất danh bạ nhân sự</h2><p class="muted">Tải thông tin đội ngũ theo phòng ban.</p></div><form action="{{ url_for('export_report') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="form-grid"><div><label for="department">Phòng ban</label><select id="department" name="department"><option value="">Tất cả phòng ban</option>{% for d in departments %}<option>{{ d.department }}</option>{% endfor %}</select></div><div><label for="label">Tên báo cáo</label><input id="label" name="label" required maxlength="120" value="bao-cao-nhan-su"></div><div><label for="format">Định dạng</label><select id="format" name="format"><option value="gzip">CSV nén (.csv.gz)</option><option value="csv">CSV (.csv)</option></select></div></div><div class="form-actions"><span>Chỉ gồm ID, tên, phòng ban, email và điện thoại.</span><button class="button primary" type="submit">Tải báo cáo ↓</button></div></form></section>
+{% endblock %}
