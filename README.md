@@ -1,4 +1,4 @@
-# ATCSDL — HR Portal Lab
+# Database Security
 
 HR Portal is a Flask and PostgreSQL lab containing a vulnerability chain from **Anonymous (unauthenticated access) to Remote Code Execution (RCE)**. All lab data is synthetic.
 
