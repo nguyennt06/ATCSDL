@@ -1,83 +1,83 @@
 # ATCSDL — HR Portal Lab
 
-HR Portal là lab Flask và PostgreSQL chứa một chuỗi lỗ hổng từ **Anonymous (chưa đăng nhập) đến RCE (thực thi mã từ xa)**. Dữ liệu trong lab là dữ liệu mẫu.
+HR Portal is a Flask and PostgreSQL lab containing a vulnerability chain from **Anonymous (unauthenticated access) to Remote Code Execution (RCE)**. All lab data is synthetic.
 
-## Yêu cầu
+## Requirements
 
-- Git và tài khoản GitHub có quyền truy cập repository.
-- Docker Desktop hoặc Docker Engine kèm Docker Compose v2. Trên Docker Desktop, sử dụng Linux containers.
-- Docker đang chạy và có kết nối mạng để tải image, cài dependency lần đầu.
-- Các cổng `5000` và `55432` trên máy đang trống.
+- Git and a GitHub account with access to this repository.
+- Docker Desktop or Docker Engine with Docker Compose v2. Use Linux containers on Docker Desktop.
+- Docker must be running, with an internet connection available to download images and install dependencies during the first build.
+- Ports `5000` and `55432` must be available on your machine.
 
-## Dựng target trên local
+## Local Setup
 
-### 1. Tải source
+### 1. Download the source
 
 ```bash
 git clone https://github.com/nguyennt06/ATCSDL.git
 cd ATCSDL
 ```
 
-Nếu tải source dạng ZIP, giải nén rồi mở terminal tại thư mục chứa `compose.yaml`.
+If you downloaded the source as a ZIP file, extract it and open a terminal in the directory containing `compose.yaml`.
 
-### 2. Tạo cấu hình
+### 2. Create the configuration
 
-Tạo file tên `.env` cạnh `compose.yaml` với nội dung sau, thay mật khẩu ví dụ bằng mật khẩu riêng cho lab.
+Create a file named `.env` next to `compose.yaml` with the following content. Replace the example value with your own lab password.
 
 ```dotenv
-POSTGRES_PASSWORD=ThayBangMatKhauMoiCuaBan
+POSTGRES_PASSWORD=ReplaceWithYourOwnLabPassword
 ```
 
-Các cấu hình còn lại được tạo tự động khi container khởi động.
+The remaining settings are generated automatically when the containers start.
 
-### 3. Build và khởi động
+### 3. Build and start the target
 
 ```bash
 docker compose up -d --build
 ```
 
-Lần chạy đầu sẽ tải image, build ứng dụng, khởi tạo PostgreSQL và tạo dữ liệu mẫu. Theo dõi trạng thái và log khởi động bằng các lệnh sau.
+The first run downloads the images, builds the application, initializes PostgreSQL, and seeds the sample data. Check the container status and follow the startup logs with these commands.
 
 ```bash
 docker compose ps
 docker compose logs -f web
 ```
 
-Khi log cho thấy Gunicorn đã khởi động, nhấn `Ctrl+C` để thoát chế độ xem log. Các container tiếp tục chạy.
+Once the logs show that Gunicorn has started, press `Ctrl+C` to stop following the logs. The containers continue running.
 
-### 4. Truy cập target
+### 4. Open the target
 
-Mở **http://127.0.0.1:5000** trên trình duyệt.
+Open **http://127.0.0.1:5000** in your browser.
 
-Tài khoản kiểm thử có username `test`. Xem mật khẩu được tạo tự động bằng lệnh sau.
+The test account username is `test`. Retrieve its automatically generated password with the following command.
 
 ```bash
 docker compose exec web cat /app/demo_accounts.local.md
 ```
 
-Kiểm tra cấu hình database của lab bằng lệnh sau.
+Check the lab database configuration with the following command.
 
 ```bash
 docker compose exec web python -m labctl check
 ```
 
-## Dừng và khởi động lại
+## Stop and Start Again
 
-Dừng target và giữ dữ liệu PostgreSQL.
+Stop the target while preserving the PostgreSQL data.
 
 ```bash
 docker compose down
 ```
 
-Khởi động lại target.
+Start the target again.
 
 ```bash
 docker compose up -d
 ```
 
-## Đặt lại lab
+## Reset the Lab
 
-Các lệnh sau xóa volume PostgreSQL hiện tại và dựng lại lab với dữ liệu mẫu mới.
+The following commands delete the existing PostgreSQL volume and recreate the lab with fresh sample data.
 
 ```bash
 docker compose down -v
